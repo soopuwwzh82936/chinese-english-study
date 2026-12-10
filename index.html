@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183e37">
-<meta name="description" content="按課本冊次學國文。收錄國中語文常識、字音字形字義、古典文化、高中古文導讀，以及附解析的練習。">
+<meta name="description" content="按課本冊次學國文。收錄國中語文常識、字音字形字義、古典文化、高中古文導讀，會考與學測國文閱讀題組、寫作實作，以及附解析的練習。">
 <title>國文與英文自學書房｜國文館</title>
 <style>*{box-sizing:border-box}
 :root{--paper:#fbf9f2;--ink:#1e302c;--green:#17483e;--muted:#59645d;--line:#d4d6c9;--pale:#eaf0e7;--red:#953e2e;--serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
@@ -12,11 +12,32 @@ html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--pape
 @media(max-width:730px){.hero{grid-template-columns:1fr}.plate{max-width:340px;transform:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mast,.nav-inner,main,footer{padding-left:18px;padding-right:18px}.nav-inner{gap:19px}.hero h1{margin-bottom:8px}.hero .btnrow{margin-bottom:0}.section{margin:23px 0}.mast{gap:.65rem}.shelf{padding-left:.65rem}.hero{padding:21px}.grid .entry p{margin-bottom:0}}
 @media(max-width:470px){.grid{grid-template-columns:1fr}.plate{width:100%;max-width:none;padding:9px 14px 7px}.glyphrow{padding:3px 0}.glyphrow img{width:42px;height:42px}main{padding:20px 14px}.nav-inner{gap:18px}.section-head{gap:3px}.shelf{font-size:.75rem}.tab,.button{padding:7px 11px}.searchbox{gap:5px}.toolpanel{padding:13px}.control label{flex-wrap:wrap}.comparison td,.comparison th{padding:6px}.article .lead{font-size:1.08rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate{transform:none}}
+.exam-tabs{padding:10px 0;border-top:0}
+.exam-goal{border-bottom:1px solid var(--line);margin:0;padding:12px 0}
+.exam-goal summary{font-size:1.04rem}
+.exam-goal[open] summary{margin-bottom:8px}
+.exam-goal p{max-width:48em;margin-bottom:8px}
+.exam-goal .chip{margin:2px 6px 6px 0}
+.exam-material{margin:18px 0 25px}
+.exam-material p{white-space:pre-line}
+.exam-table{overflow:auto}
+.exam-table caption{text-align:left;font-weight:bold;color:var(--green)}
+.exam-question,.exam-write{min-width:0;margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:4px}
+.exam-question legend,.exam-write label{font-weight:650}
+.exam-option{display:flex;align-items:baseline;gap:8px;padding:7px 8px;cursor:pointer}
+.exam-option:hover{background:var(--pale)}
+.exam-option input{flex:none;accent-color:var(--green)}
+.exam-question .button{margin-top:7px}
+.exam-feedback:not(:empty){margin-top:10px}
+.exam-feedback strong{margin-right:.4em}
+.exam-write textarea{display:block;width:100%;margin:12px 0 4px;padding:10px;resize:vertical;font:inherit;line-height:1.7;color:var(--ink);background:#fffefa;border:1px solid #879488;border-radius:4px}
+.exam-write .meta{margin-bottom:8px}
+@media(max-width:470px){.exam-tabs .tab{flex:1 1 43%;text-align:center}.exam-question,.exam-write{padding:12px}.exam-question legend{padding:0 3px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">跳至主要內容</a>
-<header><div class="mast"><a href="#home" class="brand"><b class="seal" aria-hidden="true">文</b><span>國文與英文自學書房</span></a><span class="shelf">國文館</span></div><nav aria-label="主選單"><div class="nav-inner"><a href="#home">書房首頁</a><a href="#book">按冊學習</a><a href="#topics">主題目錄</a><a href="#search">查字與篇目</a><a href="#practice">練習</a><a href="#progress">我的複習</a></div></nav></header>
+<header><div class="mast"><a href="#home" class="brand"><b class="seal" aria-hidden="true">文</b><span>國文與英文自學書房</span></a><span class="shelf">國文館</span></div><nav aria-label="主選單"><div class="nav-inner"><a href="#home">書房首頁</a><a href="#book">按冊學習</a><a href="#exam">會考與學測</a><a href="#topics">主題目錄</a><a href="#search">查字與篇目</a><a href="#practice">練習</a><a href="#progress">我的複習</a></div></nav></header>
 <main id="main" tabindex="-1"></main>
 <footer><b>國文與英文自學書房</b><a href="#sources">課綱、教材與資料來源</a><a href="#progress">我的學習紀錄</a></footer>
 <noscript>本站使用 JavaScript 呈現教材和練習，請在瀏覽器開啟 JavaScript。</noscript>
@@ -473,6 +494,508 @@ lesson("argument",groups[3],"閱讀論證：主張、理由、例證、反證","
 
 </script><script>
 "use strict";
+groups.push("閱讀與應試寫作");
+const capGuide="https://cap.rcpet.edu.tw/release_item/116年國中教育會考問與答.pdf";
+const ceecGuide="https://www.ceec.edu.tw/files/file_pool/1/0N118339019965852517/111學年度起適用學測國文考科考試說明(定稿).pdf";
+Object.assign(sources,{capspec:["116 年會考問與答・國文考試內容",capGuide+"#page=8"],capwrite:["116 年會考問與答・寫作評閱",capGuide+"#page=39"],gsatspec:["大考中心・學測國綜測驗目標與內容",ceecGuide+"#page=9"],gsatwrite:["大考中心・學測國寫測驗目標",ceecGuide]});
+lesson("scopeword", "字音字形字義", "從語詞結構推敲意思", "讀到陌生詞，先用句意縮小範圍，再看兩部分是並列、修飾、動賓，還是動作與結果。", "拆開再合起來|「風雨」的風和雨可以並列；「春雨」的春限定何時下雨；「避雨」是動作和對象。|同樣有「雨」，前後關係改變，整個詞在句中的作用也可能不同。\n語境驗證|把推測的解釋放回原句，再問它能否解釋下一句。|「人潮消退，攤販才終於鬆了一口氣」的「消退」指人漸少，並非潮水真的退去。", "「山路」與哪一個詞內部關係較接近？|海風|登山|山海|「山」限定路所在之處，「海」限定風的來源；登山是動作與對象，山海是並列。\n「他婉拒邀約，仍附上祝福。」哪個改寫最合原意？|他用委婉的方式拒絕|他勉強答應出席|他先答應又反悔|「婉」說明拒絕的方式，附上祝福也符合句子的態度。", "capspec gsatspec");
+
+lesson("scopebrush", "閱讀與應試寫作", "從碑帖描述筆勢與行氣", "先看一件作品寫了什麼，再看單字的轉折、字與字的牽連、整行的疏密。把判斷落在筆畫上。", "從字進到行|楷書常可逐筆辨認起收，行書常見筆勢相連。辨體要參照多字及作品資訊。|若圖說標明王羲之〈蘭亭集序〉，讀行書字例時可描出前一筆如何帶出下一筆。\n材料與風格|刻石、傳拓、摹寫都會影響眼前所見。單憑墨色深淺，很難判定書體與作者。|描述「同一行的幾個字大小錯落，前後筆勢相接」，比「這位作者很灑脫」多了能讓別人核對的根據。", "兩幅字例一幅字字分明，另一幅字間多處呼應。要比較行氣，優先記哪項？|相鄰字的間距、傾向和連帶|裱框的顏色與價格|標題的印刷字級|行氣是整行字如何聯成一體，三項線索都能回到作品檢查。\n題目給一張拓片，但缺少題署與年代。哪個判斷有充分根據？|可以描述眼前的點畫和布局|可以斷定墨色最黑處寫得最快|可以由拍攝亮度確定作者|拓印與拍攝會影響深淺；可觀察的形體與作者歸屬需分開。", "capspec glyph");
+
+lesson("exlocate", "閱讀與應試寫作", "找出規則的條件、例外與對象", "碰到公告，先圈「誰、何時、須做什麼」，再用題目的人物逐項核對。", "確認條件|公告若同時列身分與期限，兩項都要符合。|「週六限已預約者入場；持志工證者免預約」表示志工可依例外入場，一般讀者仍需預約。\n分清兩種時間|「辦理」和「使用」可能是不同時段，找答案時應先辨認動詞。|圖書館公告「借閱證續期於週五前申辦，自次週一起有效」，週四辦妥不等於週四已生效。", "公告「團體須預約；五人以下的小組可現場登記。所有訪客均須帶證件。」四人小組怎麼做？|帶證件，可現場登記|免帶證件，且須預約|帶證件就完全不必登記|小組只有預約的例外；最後一句以「所有」保留證件要求。\n告示「雨天改在禮堂集合；器材一律於教室領取」。下雨當天要領器材，應去哪裡？|教室|禮堂|兩地任選|改動的是集合地點；「一律」表示領取規則持續適用。", "capspec gsatspec");
+
+lesson("exchart", "閱讀與應試寫作", "讀懂圖表的分母、單位與比較對象", "先用一句話念出圖表中一個數字的完整意思，才比較大小或趨勢。", "人數與比例|甲班 20 人有 12 人借書，乙班 30 人有 15 人借書。比較借書人數是乙班多，換成各班借書比率卻是甲班高。|「乙班最多人借書」可由人數支持；「乙班學生更常借書」還需要個人借閱頻率。\n回看資料如何取得|同一校園不同月份的觀察，可能受人流、場次或記錄方式影響。|若十二月開館天數較少，只比整月借閱總量不足以判定每天的需求下降。", "某班活動前有 10／20 人搭公車，活動後有 12／30 人搭。哪句能從資料推出？|搭車人數增加，比例降低|搭車人數與比例都增加|活動使每個人更願意搭車|10／20 是一半，12／30 是四成。資料只有兩次群體數字，不能推出個人改變的原因。\n調查只問每週進圖書館的人。哪一句報告用語最精確？|在這次受訪的固定使用者中，多數支持延長開館|全校多數人都支持延長|所有不來圖書館的人都反對|抽樣對象限制了可推論的範圍，未受訪者的態度仍未知。", "capspec gsatspec");
+
+lesson("excohesion", "閱讀與應試寫作", "從指代、轉折和段落找主旨", "先還原「這」「它」「如此」所指，再確認作者支持哪一個判斷。用自己的話把各段接成一條意思完整的句子。", "追蹤指代|「小安把稿子交給阿禾，請他校對。這使刊物少了許多誤字。」前一句的動作可以是「這」的指涉對象。|若把「這」解成「稿子」的外觀，就解釋不了誤字變少。\n抓對轉折焦點|保留作者轉折後真正要說的限制，摘要才不會過頭。|「堤岸修好後，散步的人多了。然而少了遮蔭，老人多在日落後才來。」摘要應同時保留改善和限制。", "「大家以為他走得慢是因為累。直到他回頭確認最後一個孩子跟上，我才懂了。」後句修正什麼？|對他走慢原因的解釋|隊伍是否有人走得慢|孩子們的目的地|觀察到的速度沒有改變；回頭這個動作改變了敘述者的理解。\n「新招牌確實醒目。但若找不到路，再大的招牌也沒有用。」作者最在意什麼？|能否把人引到目的地|招牌一定越大越好|應把招牌全部撤去|「但」後面提出醒目之外更重要的判準。", "capspec gsatspec");
+
+lesson("excompare", "閱讀與應試寫作", "把兩篇文章放在同一個問題下讀", "先替甲、乙各寫一句主張，再用相同的比較面向排在一起。找出共識後，還要指出分歧來自什麼前提。", "比較論據|甲支持延長自習室時間，理由是晚班家長接送較晚；乙希望先試辦，理由是平日晚間人數不明。|兩文都關心服務是否合用；差別在於甲強調未被滿足的需要，乙強調先取得需求資料。\n整合後提出條件|回應分歧時，可提出能同時檢驗兩方疑慮的新方案。|試行兩週並記錄各時段使用人數，再決定常態開放到幾點，正好回應乙所缺的證據。", "甲說「留老樹，學生午休有陰涼處」；乙說「也要檢查枯枝，雨季前先修剪」。何者準確？|乙提出維護條件，兩人未必反對彼此|乙主張立刻砍掉所有樹|甲主張不需任何維護|乙針對的是枯枝風險，甲談樹蔭效益；兩個訴求可以並存。\n甲主張免費票能讓更多人看展；乙擔心名額被重複預訂。哪個方案同時回應兩文？|保留免費並限制每人預訂數，記錄實際入場|把票價調高後只問甲有何感想|增加海報卻不處理預訂|措施分別對準票價門檻與名額分配，並能取得實施資料。", "capspec gsatspec");
+
+lesson("exreflect", "閱讀與應試寫作", "從文本延伸到新情境：反例與推論邊界", "推論先問「文字能支持到哪裡」。要評估一個主張，找出它依靠的前提，再想什麼證據會使它需要調整。", "分別觀察與因果|觀察到同時變化，可以提出解釋，但仍要排除其他可能。|新步道開放後遊客增加，剛好那一週有市集。單憑人數增加，尚未分得出兩種影響。\n遷移條件|把某社區成功的做法帶到另一地時，先確認兩地是否具備關鍵條件。|借傘箱靠下次經過歸還，常客多的車站和一次性遊客多的景點，歸還方式可能要不同。", "讀到「試行無聲下課鈴的一班比較安靜」。要推到全校，最需補哪種資料？|其他班在相近時段、相同觀察方法下的結果|那班教室門牌的顏色|更多人重複轉述該結論|要擴大推論，得檢查同一做法在不同群體中的情形。\n原文主張「每趟列車增開車廂都能減少等候」。哪個反例最能修正它？|有路線主要因班距太長而等候，原車仍有空位|有人喜歡車窗景色|新車廂的座椅有兩種顏色|有空位時增大容量無法解決發車間隔，指出主張適用的限制。", "capspec gsatspec");
+
+lesson("exappreciate", "閱讀與應試寫作", "從用字和形式讀出情感、文化與價值", "先選一個可指認的線索，再說它喚起哪種感受、動用了什麼文化知識。把解釋放回全段核對。", "形式與情緒|自擬「碗多擺了一個。筷子也是。」短句和重複讓動作停在眼前。|若後文寫「手比記憶更早回家」，多出的餐具便暗示習慣仍保留著缺席者的位置。\n物件、關係與價值|物件可反映物質生活，誰能坐哪裡可見社群秩序，怎樣才算值得尊敬則牽涉價值。|同是敬茶，若寫新成員逐一向長輩敬茶，還要讀出行動確認了什麼關係。", "「離家後，祖母仍在門廊替他留一盞燈。三年，燈換過兩次。」哪種解讀最有依據？|換燈這項小事讓長期等待變得可見|燈的品牌是作者主旨|祖母只在換燈時想他|持續留下並更換燈，讓抽象的惦念有可觀察的時間與動作。\n族譜記載聚餐「長者先入席，眾人始舉箸」。要解釋社群文化，應著重什麼？|入席與動筷的次序如何表現長幼關係|筷子的長度|把所有聚餐都視為採同一儀式|這段給出的順序直接連到人物關係；文本能支持的是這次記述的場合。", "capspec gsatspec");
+
+lesson("expoets", "文體與文學史", "作家、作品與流派：先定位，再讀作品", "看到「山水田園」或「邊塞」等名稱，先理解分類依據，再看本篇選什麼場景、哪個人正在說話。", "從題材走進詩句|王維、孟浩然常與山水田園詩並論；高適、岑參有重要邊塞詩作。這些名稱指出常見題材，無法代替對單篇的分析。|若一段描寫塞外風雪，先看景物與行軍、送別或思鄉的關係。同樣寫雪，重點可以不同。\n把作者與寫法接起來|讀韓愈〈師說〉可追問對比怎樣推出論點；讀蘇軾〈赤壁賦〉可分析主客問答。作品、文類、作者三欄應互相核對。|同一位蘇軾既有賦也有詞，看到名字還要從標題與篇章形式判讀。", "題目提示岑參的邊塞詩寫雪，接著問這段寫景的作用。哪一步最有用？|回看寫雪之後轉到哪個人物與事件|直接回答所有邊塞詩只表達悲傷|只抄作者生活朝代|流派知識提供閱讀方向，段落裡的前後關係才能指出這首的情意。\n哪一組資料可以作為分析〈師說〉的起點？|韓愈、說體、作者如何回應恥於從師的態度|蘇軾、詞牌、赤壁夜遊|陶淵明、奏表、出兵託付|題名的文體與篇章論辯互相呼應；其餘組合混用了不同作品。", "gsatspec ancient");
+
+lesson("exclassical", "典籍與思想", "從經典推論：儒家觀點與生活抉擇", "比較思想要抓「問題、理由、行動」三項。即使都談學習或修身，作者提出的工夫與理由仍可能不同。", "《論語》的問答|讀「學而不思則罔，思而不學則殆」，把兩半句並排，看偏重其中一方各有什麼困境。|只蒐集資料卻無法整理出理由，可從「學」與「思」如何配合回答。\n《孟子》的推論|孟子以人突然見幼童將落井而生怵惕惻隱之心，說明有人所共有的道德端緒。讀時辨出舉例所要證成的範圍。|有惻隱的萌芽，與每次都能恰當行動，是範圍不同的主張；後者還牽涉擴充與實踐。", "用「學而不思則罔」檢視讀書方法，哪個做法最切合？|讀完兩段後寫出它們主張相異的理由|把每段再抄兩次但不問意思|只寫自己的印象，完全不回文本|整理理由使讀到的材料經過判斷，也保留文本根據。\n惻隱之心被稱為「端」，下列哪項推論較穩當？|可由這個起點培養道德實踐|人只要一動念就永遠做對|惻隱只會出現在井邊|端指開端，例子揭示可能普遍具備的起點，不能保證後續結果。", "gsatspec ancient");
+
+lesson("exclassicread", "閱讀與應試寫作", "陌生文言：還原行動者，判斷語氣", "遇到沒背過的文言，先圈人物、動作及否定，再補出語境允許省略的成分。", "誰做了什麼|自擬「客至，童啟門，延之坐。客謝曰：『俟主人歸，乃敢入。』」延是邀請，「之」是客，「乃」提示入門的條件。|童子開門邀坐與客人婉辭是兩個不同動作；不能因前一句主語是童就一路沿用。\n語氣如何改變意思|追問、勸告或反詰各有不同意圖，譯成白話時要保留說話關係。|自擬「舟小而載重，安得疾行？」眼前的重量解釋了船慢，「安得」在此用反問加強判斷。", "自擬「生以書還友，友辭曰：『子方用之，姑留焉。』」誰希望誰暫時留書？|朋友希望學生先留書|學生要求朋友丟書|朋友請學生另買一本|「辭」承接歸還動作；後面的「子」是朋友對學生的稱呼。\n自擬「眾方喜，獨叟憂其後」中的「獨」最能幫助讀者看出什麼？|老人的態度與眾人形成對照|老人是全村唯一識字的人|眾人一開始便知道後果|前後為喜與憂，對照的是此刻態度，其他資訊無從推出。", "capspec gsatspec");
+
+lesson("exmixed", "閱讀與應試寫作", "國綜混合題：把選項判斷寫成有根據的短答", "先圈題目要求幾個答案、要比較什麼、字數有無限制，再把各點對回材料。", "主張和證據分開|指令若問「差異及其原因」，答句至少要有兩個能分別對應的成分。|甲重速度、乙重覆核，是差異；甲處理即時消息、乙處理長期典藏，才是原因。\n多選逐項驗證|把每個選項拆成可檢查的說法；選項有兩部分時，兩部分都須符合文本。|表格只證明到館人次增加，若選項又說「且人人閱讀較久」，後半需要另外的證據。", "題目要求「分別指出甲、乙的立場並說明差異」。哪個答案最完整？|甲主張先全面開放，乙主張先小規模試行，差在驗證與擴大的先後|兩人都在討論開放|我支持甲，因為很方便|題幹要兩個立場及一項關係；表達自己的喜好還沒回應比較任務。\n「根據乙文，寫出一項限制」的短答，應優先保留什麼？|乙文說法適用的條件與其影響|甲文寫得最漂亮的一句|與兩文都無關的親身故事|「根據乙文」指定證據來源，「限制」要求交代邊界。", "gsatspec");
+
+lesson("excapidea", "閱讀與應試寫作", "會考作文：從引導材料找到自己要說的事", "先把題意改寫成一句問題，再選能具體回答它的事件。用事件之中的選擇和後果發展觀點。", "從材料到立意|題目若問「一次改變做法的經驗」，最要緊的是讀者能看見原做法、改變原因與後果。|籠統寫「團隊合作很重要」可改成：原先每人各改一版海報，送印前才發現地址不一，於是決定共用一張勘誤單。\n把一件事寫深|只留能推進中心的具體細節。|保留那兩行相異地址，以及誰先發現；刪去與決策無關的午餐菜色。最後補出這件事如何影響下次合作。", "題目談「我改變看法的時刻」。哪個材料最能發展？|我以為同學故意拖延，看到他逐張確認字幕後改變了分工|我一整天從早餐寫到晚餐|我連列十句名言到結尾|第一項同時提供改變前、轉折證據和後續行動。\n結尾要讓「我更懂得聽人說話」有根據，應加哪個細節？|下一次會議我先請快被打斷的人說完，才整理提案|把「真的」重複三次|改用更長的成語|實際行動讓讀者看見反思如何影響行為。", "capwrite");
+
+lesson("exstructure", "閱讀與應試寫作", "作文的段落怎麼安排：順序、轉折、照應", "先替每段寫一句功能說明，再讀段落間是否有時間、原因、轉折或遞進。段數由材料與任務決定。", "安排轉折|先建立一個原先看法，再寫迫使它改變的證據，最後交代新的理解如何被實踐。|首段寫每次交件都替伙伴重做；中段寫伙伴指出地圖標錯北方；末段寫下一張地圖改由雙方交叉核對。\n修補跳接|兩段中間若少了必要的決策或原因，加上一句橋梁。|「原來每個人用的地圖版本都不同。那晚，我先請大家把日期寫在檔名裡。」第二句成為對發現的回應。", "「我拒絕上臺」下一段突然變成「我站到麥克風前」。什麼補句最能接起兩段？|搭檔失聲，把寫滿提示的卡片遞給我；我點了頭|學校大門是綠色的|當天是星期三|補句說明一項改變意願的事件與決定，下一段才有根據。\n文章開頭寫祖母把尺收進口袋，結尾要照應且有進展，哪個結尾合適？|多年後我用那把尺替她量新窗簾，這回是她扶著我的手|重抄開頭兩遍|另談鄰居的買車計畫|尺再次出現，人物角色與時間已有變化，使前後形成新的意義。", "capwrite gsatwrite");
+
+lesson("exedit", "閱讀與應試寫作", "從草稿到定稿：遣詞、句子、字形和格式", "先檢查是否答到題意，再由整段讀到單句，最後逐字檢查字形、引號與分段。", "用動作取代空泛形容|「我非常非常緊張」說出情緒名稱。換一個當下的行動，讓讀者看到情緒如何發生。|「輪到我時，我把講稿第一行又默讀了一遍，才發現麥克風早已亮了。」把場面留給讀者。\n避免指代不清|同段出現兩個「他」時，用名字或稱謂重新標示。引述原話要檢查引號成對。|「小喬把傘遞給小芃，他全身都濕了」有兩解。若濕的是小芃，可改「小喬把傘遞給已淋濕的小芃」。", "要把「我對於這一件事的事情有所了解」改得清楚，哪句最適合？|我弄清楚了這件事的起因|我對於此事之事理解其事|很重要，真的很重要|刪掉重複詞，並指出了解到哪一面向。\n哪個校稿順序最能避免白費力氣？|先看題意和段落，再檢查句子、字與標點|先把每個逗號描黑，再決定要不要刪整段|文末加感嘆號就交卷|若段落要重寫，先修小標點效果有限；最後校對可處理新出現的筆誤。", "capwrite gsatwrite");
+
+lesson("exreason", "閱讀與應試寫作", "國寫知性：用資料支持判斷，處理不同立場", "先用自己的話交代兩項關鍵資料，再說你採用的判準、選擇與限制。", "分清描述和評估|先說圖表顯示什麼，再說以何種價值判斷哪個方案合適。|票選甲案人數較多是描述；若先照顧行動不便者，乙案或更合適，則要提出相應證據。\n處理反方|替不同意見提出它最有力的理由，再回應其顧慮。|如果支持設安靜區，需回應小組討論無處可去的疑慮，可規畫另一區域並觀察滿座率。", "題目問「根據調查提出一項做法並指出代價」。哪個回答符合？|延長最壅塞時段的服務，但須調動值班人力|我非常支持改革|參加者有三十人|方案指向資料顯示的問題，也交代需要付出的資源。\n若兩份材料使用不同單位比較，動筆前要做什麼？|說清楚各自衡量什麼，必要時換成可比較的單位|挑看起來較大的數字|將兩數直接相加|統整資料前要辨別單位、分母與範圍，判斷才可檢驗。", "gsatwrite");
+
+lesson("exemotion", "閱讀與應試寫作", "國寫情意：把感受寫成讀者能經歷的場景", "從一道聲音、一個物件或一句沒說出口的話選出場景，讓感受經過行動逐步變化。", "把經驗寫具體|先定視角和時間，安排一個能被看見的動作。|「我們感情很好」可發展成「外公接電話前總敲兩下桌，我離家後，有一天也對著空桌敲了兩下」。\n由場景長出體會|先把細節與題旨接起來，再找能照應的收尾。|若題目問「我留下的聲音」，可以讓敲桌聲在末段重現，並交代當下的我聽到了什麼新的意義。", "題目談「遲來的理解」，哪個落筆方式最能呈現「遲來」？|把當年誤讀的一句話與多年後親身遇到的情境並寫|只列出三個表示感恩的成語|整篇只描寫當年天氣|前後兩個時刻的意義變化，直接支持題目要求。\n「我終於懂了」接在哪裡最有說服力？|讀者看見改變我看法的事件和我的反應後|開頭寫完日期後，事情尚未交代|每段結尾都重複一次|已有具體轉折，讀者才知道領悟從何而來。", "gsatwrite");
+
+</script><script>
+"use strict";
+const examTracks={
+ cap:{name:"會考國文",source:"capspec",desc:"依 116 年會考問與答，國文科以國中第四學習階段為範圍。五項考試內容涵蓋常用字詞、語文常識，以及將文本讀懂、賞析並用來解決問題。官方列出識字至少 4,500 字、使用 3,500 字的能力要求。",past:"https://cap.rcpet.edu.tw/examination.html",sets:["notice","lantern"],
+ goals:[
+ ["字的辨認與使用","從詞義判別容易混淆的字音、字形和字義。","sounds shapes meaning zaitzai harmony variants"],
+ ["語詞與文言詞義","依上下文辨別近義詞、成語、虛詞和古今用法。","scopeword connectives idioms function classicalstyle exclassicread"],
+ ["語法、造字、標點與書法","能拆解句子、觀察古今字形與碑帖；配合語境使用應用文格式。","words sentences making punct scripts scopebrush letter occasion couplet forms envelope"],
+ ["提取、整合與應用訊息","從公告、數據、跨文本資料找出條件與例外，解決題目中的實際問題。","reading exlocate exchart excompare exreflect"],
+ ["理解並賞析句段篇章","找主旨、目的、觀點與結構，說明文言、白話、詩歌或小說怎樣產生意義。","excohesion exclassicread rhetoric narrator poetry modernpoem exappreciate writing"]
+ ]},
+ capwrite:{name:"會考寫作",source:"capwrite",desc:"依引導材料完成一篇文章。會考寫作採整體評分，練完可從以下四個面向各找一處優點和一處修訂點。",past:"https://cap.rcpet.edu.tw/examination.html",sets:["lostmap","parkbench"],
+ goals:[
+ ["立意與取材","回應題意，選擇能支撐中心的具體材料，寫出自己的體會或判斷。","excapidea exemotion argument"],
+ ["結構與組織","安排內容出場的先後，補出段落間的推進、轉折及呼應。","exstructure excohesion writing"],
+ ["遣詞與造句","以準確動詞、具體細節與適切句型，寫清楚誰做了什麼。","exedit scopeword sentences rhetoric"],
+ ["字形、格式與標點","檢查錯別字、引語、句界及分段，使讀者能順著文字讀下去。","shapes punct exedit"]
+ ]},
+ gsat:{name:"學測國綜",source:"gsatspec",desc:"範圍依普通高中部定必修國語文與大考中心國綜說明整理。A1–A6 是知識應用，B1–B5 是文本理解與探究。材料可取自課內外古今文本，也可能搭配圖表；題型包含單選、多選與混合題。",past:"https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634",sets:["archive","water"],
+ goals:[
+ ["A1　辨識並運用字形、字音與字義","在完整語境中辨析多音、形近、古今義與造字線索。","sounds shapes meaning harmony zaitzai variants making"],
+ ["A2　理解語詞、成語並選擇用法","辨析詞義、結構、搭配與語境。","scopeword idioms connectives function"],
+ ["A3　分析語法並運用句型","辨詞性、句型、虛詞、省略與語序，還原不同句式的意思。","words sentences classicalstyle function exclassicread"],
+ ["A4　辨別並運用表述與表現手法","看見敘事、說明、議論、抒情、修辭及結構如何服務目的。","rhetoric writing narrator stage exstructure"],
+ ["A5　掌握作家、作品、體類與流派","依時代、文類、流派定位，連回作品線索。可由下列課程進入，再對讀推薦古文與現代作品。","expoets historylit odes chuci poetry lyrics fu prose fiction island taiwan modernpoem"],
+ ["A6　運用思想與文化知識","從經典、學術思想、禮俗、物質生活和社群關係解釋文本。","books histories thinkers classicschools exclassical customs names polite ages calendar time seasons oral texttools"],
+ ["B1　定位並擷取訊息","依問題限定的對象、條件與來源，選出足以作答的訊息。","exlocate reading exchart"],
+ ["B2　讀懂、比較並統整文意","將句段、圖文或不同作者觀點放在相同的比較面向上。","excohesion excompare exchart exmixed exclassicread"],
+ ["B3　延伸、檢驗與反思","辨明推論前提，檢視證據限制，把主張放進新情境。","exreflect argument exreason"],
+ ["B4　分析形式與表達效果","從句式、敘述視角、意象、章法或對照，解釋這樣寫的作用。","landscape rhetoric narrator exappreciate redcliff modernpoem"],
+ ["B5　結合文學文化知識詮釋作品","把作品中的物件、禮俗、文體傳統與人際關係連到具體字句。","exappreciate exclassical names customs island oral studio redcliff peace"]
+ ]},
+ gsatwrite:{name:"學測國寫",source:"gsatwrite",desc:"大考中心將國寫分為知性與情意兩類能力。兩類都要求能組織文章、準確表達。請依每一小題的材料、作答任務與字數指示書寫。",past:"https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634",sets:["seat","repair","voice","key"],
+ goals:[
+ ["知性　讀材料、歸納與判斷","解讀文字與圖表、準確描述現象；評估資料能支持的主張，提出自己的判準及理由，組織成文。","exchart excompare exreflect exreason argument exstructure exedit"],
+ ["情意　從經驗與想像寫出體會","將生活經驗寫成具體場景，藉觀察、聯想與想像回應題目情境，安排語言與情感的變化。","exemotion excapidea exappreciate narrator exstructure exedit"]
+ ]}
+};
+function examLessonIds(track){return new Set([...track.goals.flatMap(g=>g[2].split(" ")),...(track===examTracks.gsat?lessons.filter(l=>l.group===groups[6]).map(l=>l.id):[])])}
+
+</script><script>
+const examTasks = [
+  {
+    "id": "notice",
+    "title": "失物招領處怎麼走？",
+    "kind": "會考閱讀題組",
+    "text": "校刊刊出舊通知：「失物認領請至一樓服務臺。」週三早上，學校補發公告：「服務臺整修至週五。一般物品改至二樓圖書室，證件仍由一樓學務處保管。代領須出示失主簽名的委託單。週三午休圖書室盤點，暫停認領，下午照常。」",
+    "table": null,
+    "questions": [
+      [
+        "single",
+        "週三午休，小禾要親自領回掉落的學生證，去哪裡最符合公告？",
+        [
+          "二樓圖書室",
+          "一樓服務臺",
+          "一樓學務處"
+        ],
+        [
+          2
+        ],
+        "證件是地點的例外。暫停的是圖書室，不影響學務處的證件保管。"
+      ],
+      [
+        "single",
+        "小禾下午還要替同學領水壺。哪項準備可讓他完成兩次任務？",
+        [
+          "先向同學取得簽名委託單，下午去二樓圖書室代領",
+          "午休先去圖書室預領水壺",
+          "只帶舊校刊到一樓服務臺"
+        ],
+        [
+          0
+        ],
+        "水壺屬一般物品，下午圖書室恢復服務；代領另有委託條件。"
+      ]
+    ],
+    "responses": []
+  },
+  {
+    "id": "lantern",
+    "title": "那盞還亮著的燈",
+    "kind": "會考閱讀題組",
+    "text": "每天最後一班車進站後，站長才關掉月臺盡頭的小燈。我一直以為他健忘。那晚雨很大，最後一名乘客把傘往坡道外一伸，接過一隻從陰影裡探出的手。第二天，我提早把壞掉的燈罩擦乾淨。站長沒有說謝，只把抹布掛回原處。",
+    "table": null,
+    "questions": [
+      [
+        "single",
+        "「我」擦燈罩最能反映哪項改變？",
+        [
+          "我發現站長忘了準備抹布",
+          "我從把晚關燈當疏忽，轉為理解光能照應他人",
+          "我決定把最後一班車提早開走"
+        ],
+        [
+          1
+        ],
+        "敘述先寫「以為他健忘」，接著寫雨中伸手，最後寫主動擦燈，三處共同構成觀點的轉折。"
+      ],
+      [
+        "single",
+        "故事把雨中的手寫在「我以為」之後，有什麼效果？",
+        [
+          "讓讀者先跟著誤解，再用一個可見的動作重新理解",
+          "讓讀者從第一句便知道坡道外的人是誰",
+          "證明每一位乘客都需要同樣的協助"
+        ],
+        [
+          0
+        ],
+        "安排先後會改變讀者取得訊息的時機。文中沒有交代坡道外那個人的身分。"
+      ]
+    ],
+    "responses": []
+  },
+  {
+    "id": "lostmap",
+    "title": "一張被改過的地圖",
+    "kind": "會考引導作文",
+    "text": "校慶後，路線圖上多了三則手寫註記：「推車走這條比較平」「樓梯口的箭頭太高」「從操場過來，先看見的是建築背面」。原本畫圖的同學，把這三張紙一直留著。",
+    "table": null,
+    "questions": [],
+    "responses": [
+      [
+        "以「換一個位置看」為題，寫一篇完整文章。可以從材料、生活經驗或觀察出發，寫出原本的看法、使其改變的細節，以及後來的理解或行動。",
+        [
+          "選出一件能真正回應「換位置」的事",
+          "讓改變發生的前因後果接得起來",
+          "以人物動作或對話替換一句空泛形容",
+          "校對字形、引號與分段"
+        ],
+        "示範片段：我把箭頭畫到海報最上方，自認遠遠就能看見。姑姑坐在輪椅上問我：「你指的是飲水機嗎？」我蹲到她旁邊，才發現從那個高度看去，箭頭正好被門框切成兩半。隔天，我把圖貼好後，先走到走廊另一頭，再蹲下來讀了一次。",
+        "片段利用同一個箭頭，對照改變前後的位置與行動。寫成全文時，可交代主角為何起初相信那張圖，再選一個日後仍會採用的做法收束。"
+      ]
+    ]
+  },
+  {
+    "id": "parkbench",
+    "title": "空著的位置",
+    "kind": "會考引導作文",
+    "text": "公園長椅前有兩張投書。一位居民希望取走椅子，留給大家練舞；另一位說，回家途中的老人需要在這裡歇腳。第三張紙上只寫著：「我以前沒注意過，有人是在等公車。」",
+    "table": null,
+    "questions": [],
+    "responses": [
+      [
+        "以「從一張長椅想到的」為題寫一篇文章。運用材料裡至少一個觀點，說明你怎樣理解公共空間裡不同的需要，也可以結合自己的經驗。",
+        [
+          "明確交代最在意的問題",
+          "把材料轉成自己的說法與例證",
+          "讓對方的需要也能被讀者理解",
+          "檢查代詞指向、標點與換段"
+        ],
+        "示範片段：我原想把長椅移到公園最深處，舞團多了地方，散步的人也還能坐。直到有一天我陪爺爺等車。他每隔幾分鐘就要問：「車來了嗎？」坐在看不見站牌的地方，對他而言等於沒有椅子。我在草圖上保留朝向馬路的半排座位，才發現紙上的「都有」，有時不等於真正用得到。",
+        "此例以位置的改變檢驗自己的提議。也可以支持移走長椅，只要清楚指出對誰有什麼影響，以及怎樣回應。"
+      ]
+    ]
+  },
+  {
+    "id": "archive",
+    "title": "河邊的店，該留下誰的記憶？",
+    "kind": "國綜混合題組",
+    "text": "甲．製圖者記：我從去年的商業登記資料查出十二家河岸店鋪，再以現場招牌核對。訪查那天，七個門牌已換了店名，我決定以當天看得到的招牌作為圖面標示。\n乙．居民來信：你畫的「空屋」，以前有三張裁布桌。我記得那聲剪刀響，卻想不起確實歇業的年份。可否在現在的門牌旁，留一欄給過去的名字？",
+    "table": null,
+    "questions": [
+      [
+        "single",
+        "乙信主要補足甲圖的哪項限制？",
+        [
+          "甲圖沒有提供官方登記資料的年份",
+          "目前可見的店名不能保留已消失的地方經驗",
+          "乙能證明所有店鋪的歇業日期"
+        ],
+        [
+          1
+        ],
+        "甲選用訪查當日的招牌；乙希望留下已經不在的店鋪及記憶。乙明說忘了確切年份。"
+      ],
+      [
+        "multi",
+        "根據甲、乙，選出所有有直接依據的敘述。",
+        [
+          "甲曾經查閱登記資料",
+          "河岸共有七家店歇業",
+          "乙提出可與現況並列的記錄方式",
+          "乙記得裁布桌，卻無法確定歇業年份"
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        "換招牌不能直接推出歇業；甲的做法及乙信的建議與記憶界線都有明文。"
+      ]
+    ],
+    "responses": [
+      [
+        "用兩句話比較甲、乙如何決定「一個地點值得留下什麼」，並提出一種兼顧兩人的標示方法。",
+        [
+          "說明甲以何種時間點和證據決定標示",
+          "說明乙希望保留哪一種資料",
+          "提出能區分來源或年代的並列呈現方式"
+        ],
+        "甲以訪查當日能核對的招牌標示現況，乙想保留招牌消失後居民仍記得的舊用途。可將現名與口述舊名分欄，附上訪查日，未能確定的年代註明待考。",
+        "比較題要用同一個面向連接兩人。「甲重觀察、乙重感情」太寬，未指出兩種資料各自能證明什麼。"
+      ]
+    ]
+  },
+  {
+    "id": "water",
+    "title": "讀一張用水紀錄與一則留言",
+    "kind": "國綜圖文混合題組",
+    "text": "社團記錄飲水站兩週的觀察。甲週和乙週都只在平日午休記錄。乙週新放了「自備水瓶」的牌子，恰好也是運動會練習週。留言寫道：「總取水量增加，所以每人都更支持環保。」",
+    "table": [
+      "午休飲水站觀察（原創練習資料）",
+      [
+        "項目",
+        "甲週",
+        "乙週"
+      ],
+      [
+        [
+          "記錄到的取水人次",
+          "100",
+          "150"
+        ],
+        [
+          "總取水量（公升）",
+          "40",
+          "54"
+        ]
+      ]
+    ],
+    "questions": [
+      [
+        "single",
+        "按表中資料，每取水人次的平均取水量如何改變？",
+        [
+          "由 0.40 公升降至 0.36 公升",
+          "由 0.40 公升升至 0.54 公升",
+          "兩週都是 0.40 公升"
+        ],
+        [
+          0
+        ],
+        "40÷100＝0.40，54÷150＝0.36。分母是人次，同一人可能出現多次。"
+      ],
+      [
+        "multi",
+        "哪些判讀能由材料支持？",
+        [
+          "乙週記錄的人次比甲週多",
+          "標示是總量上升的唯一原因",
+          "資料沒有逐人記錄環保態度",
+          "兩週的觀察都限於平日午休"
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        "總量、人次和態度分屬不同資訊；練習週也可能影響人流，不能把變化全歸因於牌子。"
+      ]
+    ],
+    "responses": [
+      [
+        "指出留言有哪兩處推論跳躍。再寫出一項最能檢查「支持環保」的補充調查。",
+        [
+          "分得出整體數字與個人改變",
+          "分得出行為數量與內在態度",
+          "調查對象、問題或比較方式具體可行"
+        ],
+        "總取水量提高無法證明每一個人都取更多水，更無法直接推知他們的環保態度。可對同一批使用者在兩週分別詢問選用水瓶的原因與支持程度，再比較個人回應。",
+        "可用別的合理調查。若只把取水量再量一次，仍然沒有取得關於態度的資料。"
+      ]
+    ]
+  },
+  {
+    "id": "seat",
+    "title": "圖書館有限的延長時數",
+    "kind": "國寫知性題",
+    "text": "校圖書館每週只能多開五小時。方案甲把五小時分散到五個平日晚間；方案乙在週六連開五小時。一位同學說平日放學就要趕校車，另一位要到週末才能找到安靜座位。館方另做了自願填答的問卷。",
+    "table": [
+      "問卷與預估出勤（原創練習資料）",
+      [
+        "項目",
+        "甲方案",
+        "乙方案"
+      ],
+      [
+        [
+          "勾選支持的人數（可複選）",
+          "84",
+          "66"
+        ],
+        [
+          "目前能配合的志工人數",
+          "3",
+          "6"
+        ]
+      ]
+    ],
+    "questions": [],
+    "responses": [
+      [
+        "第一小題：用一到兩句話比較兩案在問卷支持與人力上的差異，並指出數據的限制。",
+        [
+          "兩個比較面向都寫到",
+          "以受訪者為範圍",
+          "留意自願填答與可複選"
+        ],
+        "填答者勾選甲案的有 84 人，多於乙案的 66 人；目前可配合的志工則以乙案較多。問卷可複選且由學生自願填答，兩數相加不能視為全校支持者總數。",
+        "寫出方向與限制即可。不能用志工人數直接算出開館時數，因為每人可服務多久未知。"
+      ],
+      [
+        "第二小題：提出你建議的試辦方案。引用一項資料、回應另一群學生的需求，並說明根據什麼結果調整決定。",
+        [
+          "先交代選擇與判準",
+          "由資料推到理由，中間有解釋",
+          "替不同需求提出回應與調整條件"
+        ],
+        "示範段落：我會先輪流試辦兩種時段，各進行兩週。雖然甲多了十八個勾選，但週六能出勤的志工較多，兩案實際能提供的座位時數尚未確定。試辦時記錄座位使用率，也問搭校車的學生哪天能到館；若週六讓平常無法留下的學生也能使用，我會保留部分週末時段。",
+        "可支持任一案。高品質理由應區分已掌握的資料和還要觀察的結果。"
+      ]
+    ]
+  },
+  {
+    "id": "repair",
+    "title": "校刊怎麼刊出尚待查證的消息？",
+    "kind": "國寫知性題",
+    "text": "校刊截稿前，有人投書抱怨校園飲水機總是故障。維修紀錄有三筆通報，兩筆指向同一臺機器。編輯甲擔心延後報導會讓問題被忽略；編輯乙擔心直接寫「全校飲水機常故障」會讓讀者誤解。",
+    "table": null,
+    "questions": [],
+    "responses": [
+      [
+        "第一小題：指出甲乙關切的共同問題與各自優先考量的一項風險。",
+        [
+          "說清楚兩人共同處理的事",
+          "分別扣住時效與準確性"
+        ],
+        "兩人都關心校刊如何回應飲水機通報。甲憂心消息延後而無人處理，乙憂心把有限且可能重複的通報推成普遍故障。",
+        "兩人都在替讀者著想；把其中一人簡化成只在意搶快，會偏離材料。"
+      ],
+      [
+        "第二小題：以編輯身分決定這期如何處理，交代標題或表述方式、查證步驟與理由。",
+        [
+          "分清通報次數與故障範圍",
+          "舉出實際標題或句子",
+          "計畫能回應速度與查證兩項顧慮"
+        ],
+        "示範段落：我會先用「飲水機接獲三筆通報，校刊追蹤維修進度」為標題。文內標清兩筆指向同一臺，並向總務處核對故障時間與修復紀錄。這能讓需要飲水的學生馬上掌握狀況，也保留下一期更正和追蹤的空間。",
+        "若選擇延後發稿，也可說明先透過何種方式提供經核實的必要消息。"
+      ]
+    ]
+  },
+  {
+    "id": "voice",
+    "title": "那一聲，我後來才聽懂",
+    "kind": "國寫情意題",
+    "text": "錄音裡有三秒聽似空白的地方。第一次剪輯時，我差點把它刪了。戴上耳機重聽，才聽見有人在很遠的地方，把一張椅子輕輕放下。",
+    "table": null,
+    "questions": [],
+    "responses": [
+      [
+        "以「那一聲，我後來才聽懂」為題，連結自己的生活經驗或聯想寫成一篇文章。讓讀者聽見那個聲音，也看見你理解它的過程。",
+        [
+          "聲音出現在具體的時間和場景",
+          "前後有不同的感受或認識",
+          "物件、動作或語句回扣題目",
+          "檢查敘事視角、段落與語氣"
+        ],
+        "示範片段：小時候，樓下鐵門只要一響，我就從書桌前跳起來。多年以後我搬回家，那聲音忽然短了半截。我下樓，看見父親握著門把，等它慢慢靠上門框才放手。原來我寫考卷的那些夜晚，他是這樣把回家的聲音變小的。",
+        "此作以聲音的長短帶出人物行動。寫的是自己的經驗時，可以選截然不同的情感，例如誤會、厭煩、期待或失落。"
+      ]
+    ]
+  },
+  {
+    "id": "key",
+    "title": "抽屜裡用不到的鑰匙",
+    "kind": "國寫情意題",
+    "text": "有人在搬家時把一串舊鑰匙全扔了，有人卻只收下一把早已開不了門的。兩人都說自己終於有了出發的勇氣。",
+    "table": null,
+    "questions": [],
+    "responses": [
+      [
+        "以「我留下的，或我放下的」為題，選一件物品或一個習慣，寫出一段取捨的經驗、想像或體悟。",
+        [
+          "點明何以必須作出取捨",
+          "保留能使感受具體的一兩個細節",
+          "解釋這個選擇對此刻的自己意味著什麼",
+          "讀末段能看見與開頭的關係"
+        ],
+        "示範片段：我沒有把那本練習簿整本留下，只撕了一頁。頁角有妹妹畫的兩個鞋印，一大一小。我教她直排輪的那天，自己也一直摔。回到新房間，我把那頁夾進正在學的曲譜裡；再彈錯時，我想起有人曾踩著歪歪的線，跟我再走一次。",
+        "留下與放下都能成立；要緊的是讀者能從選取的細節理解取捨的理由。"
+      ]
+    ]
+  }
+];
+
+</script><script>
+"use strict";
+const examTaskById=new Map(examTasks.map(t=>[t.id,t]));
+function trackForTask(id){return Object.keys(examTracks).find(key=>examTracks[key].sets.includes(id))}
+function taskSize(t){
+ const counts=[];
+ if(t.questions.length)counts.push(t.questions.length+' 題選擇');
+ if(t.responses.length)counts.push(t.responses.length+' 題手寫／打字練習');
+ return counts.join('・');
+}
+function examPage(key){
+ if(!Object.hasOwn(examTracks,key))key='cap';
+ const tr=examTracks[key],writing=key.endsWith('write');
+ const tabs=Object.entries(examTracks).map(([v,t])=>'<a class="tab '+(v===key?'active':'')+'" '+(v===key?'aria-current="page"':'')+' href="'+href('exam',v)+'">'+esc(t.name)+'</a>').join('');
+ const rows=tr.goals.map(([name,about,ids])=>'<details class="exam-goal"><summary>'+esc(name)+'</summary><p>'+esc(about)+'</p><div>'+ids.split(' ').map(id=>link(href('lesson',id),byId.get(id).title,'chip')).join('')+'</div></details>').join('');
+ const assignments=tr.sets.map(id=>{const t=examTaskById.get(id);return '<a class="line" href="'+href('examwork',id)+'"><span><strong>'+esc(t.title)+'</strong><small>'+esc(t.kind+'・'+taskSize(t))+'</small></span><span class="arrow">→</span></a>'}).join('');
+ return title('國文館','會考與學測考試範圍')+'<nav class="tabs exam-tabs" aria-label="選擇考試">'+tabs+'</nav><section class="section"><h2>'+esc(tr.name)+'</h2><p class="intro">'+esc(tr.desc)+'</p><div class="btnrow">'+link(href('examwork',tr.sets[0]),writing?'開始寫作':'開始閱讀題組','button primary')+link(href('practice','exam-'+key),writing?'練習寫作觀念':'依本科範圍抽題','button')+'</div></section><section class="section"><h2>範圍與對應課程</h2><p class="meta">展開項目，選一課開始學習。</p>'+rows+(key==='gsat'?'<p>'+link(href('topics',groups[6]),'對讀 15 篇課綱推薦古文')+'　'+link('#search','查找更多選文與作者')+'</p>':'')+'</section><section class="section"><h2>'+ (writing?'寫作實作':'讀一組完整材料')+'</h2>'+assignments+'</section><section class="section"><h2>官方依據與歷屆試題</h2><p>'+resource(sources[tr.source][1],sources[tr.source][0])+'　'+resource(tr.past,'官方歷屆題本與資料')+'</p><p class="meta">上列範圍依官方說明整理。本站課程及實作題為教學選例，實際命題可以採用未見過的文本。</p></section>';
+}
+const draftPrefix='chinese-english-study.exam-draft.v1:';
+const memoryDraft=new Map();
+function readDraft(id){
+ if(memoryDraft.has(id))return memoryDraft.get(id);
+ try{return localStorage.getItem(draftPrefix+id)||''}catch{return ''}
+}
+function writeDraft(id,value){
+ memoryDraft.set(id,value);
+ try{if(value)localStorage.setItem(draftPrefix+id,value);else localStorage.removeItem(draftPrefix+id);return true}catch{return false}
+}
+function taskTable(table){
+ if(!table)return '';
+ const [caption,columns,rows]=table;
+ return '<div class="exam-table"><table class="comparison"><caption>'+esc(caption)+'</caption><thead><tr>'+columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(s=>'<td>'+esc(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function workQuestions(t){
+ return t.questions.map(([kind,q,options],i)=>'<fieldset class="exam-question" data-question="'+i+'"><legend>'+ (i+1)+'．'+esc(q)+'</legend><p class="meta">'+(kind==='multi'?'多選，可勾選一個以上的答案。':'單選，請選一個答案。')+'</p>'+options.map((opt,n)=>'<label class="exam-option"><input name="exam-q'+i+'" type="'+(kind==='multi'?'checkbox':'radio')+'" value="'+n+'"> '+esc(opt)+'</label>').join('')+'<button class="button" type="button">核對答案</button><div class="exam-feedback" role="status"></div></fieldset>').join('');
+}
+function workResponses(t){
+ return t.responses.map(([prompt,checks,model,comment],i)=>{const k=t.id+'.'+i;return '<section class="exam-write"><h2>'+ (t.responses.length===1?'動筆練習':'第 '+(i+1)+' 小題')+'</h2><label for="response-'+i+'">'+esc(prompt)+'</label><textarea rows="7" id="response-'+i+'" data-draft="'+k+'" placeholder="在這裡寫下你的答案，也可以在紙上完成後對照。">'+esc(readDraft(k))+'</textarea><p class="meta draft-state"></p><details class="exam-goal"><summary>查看參考寫法與修訂提示</summary><p>'+esc(model)+'</p><p>'+esc(comment)+'</p><h3>回看自己的答案</h3><ul>'+checks.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul></details></section>'}).join('');
+}
+function mountExamWork(id){
+ const t=examTaskById.get(id);if(!t){main.innerHTML=examPage('cap');return}
+ const key=trackForTask(id);const track=examTracks[key];const pos=track.sets.indexOf(id);
+ main.innerHTML='<article class="article"><div class="crumb">'+link(href('exam',key),'← '+track.name+'範圍')+'</div>'+title(t.kind,t.title)+'<section class="toolpanel exam-material"><h2>閱讀材料</h2>'+t.text.split('\n').map(s=>'<p>'+esc(s)+'</p>').join('')+taskTable(t.table)+'</section>'+workQuestions(t)+workResponses(t)+(t.responses.length?'<p class="meta">開放作答以參考寫法和提示自評。草稿儲存在目前使用的瀏覽器。</p>':'')+'<div class="pager">'+(pos+1<track.sets.length?link(href('examwork',track.sets[pos+1]),'下一組：'+examTaskById.get(track.sets[pos+1]).title,'button'):'')+link(href('exam',key),'回本科範圍','button')+'</div></article>';
+ main.querySelectorAll('[data-question]').forEach(box=>{
+  const [kind,prompt,options,correct,why]=t.questions[+box.dataset.question];
+  const feedback=box.querySelector('.exam-feedback');
+  box.querySelector('button').onclick=()=>{
+   const inputs=Array.from(box.querySelectorAll('input'));
+   const selected=inputs.filter(x=>x.checked).map(x=>Number(x.value));
+   if(!selected.length){feedback.textContent='請先選擇答案。';return}
+   const ok=selected.length===correct.length&&selected.every(n=>correct.includes(n));
+   feedback.innerHTML='<div class="feedback '+(ok?'':'miss')+'"><strong>'+ (ok?'答對了。':'再讀一次。正解為「'+esc(correct.map(n=>options[n]).join('」、「'))+'」。')+'</strong>'+esc(why)+'</div>';
+  };
+ });
+ main.querySelectorAll('[data-draft]').forEach(area=>{
+  const status=area.nextElementSibling;
+  function info(persisted){const size=Array.from(area.value.replace(/\s/gu,'')).length;status.textContent=size+' 字元（含標點）'+(size?(persisted?'・已儲存於此瀏覽器':'・目前僅保留在此頁工作階段'):'')}
+  area.oninput=()=>info(writeDraft(area.dataset.draft,area.value));info(true);
+ });
+}
+function examDraftLinks(){
+ const drafts=examTasks.filter(t=>t.responses.some((r,i)=>readDraft(t.id+'.'+i).trim()));
+ return drafts.length?'<section class="section"><h2>繼續寫作或短答</h2>'+drafts.map(t=>link(href('examwork',t.id),t.title,'chip')).join('')+'</section>':'';
+}
+
+</script><script>
+"use strict";
 function mix(items){
  const a=items.slice();
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -500,11 +1023,11 @@ function startQuiz(host,items){
  draw();
 }
 function practicePage(arg){
- const ranges=[['all','全部主題'],['junior','國中語文常識總複習'],...semesterNames.slice(0,5).map((s,i)=>['sem'+i,s]),...groups.map((g,i)=>['g'+i,g]),['wrong','我的錯題'],...lessons.map(l=>['l-'+l.id,l.title])];
+ const ranges=[['all','全部主題'],...Object.entries(examTracks).map(([k,t])=>['exam-'+k,t.name+'範圍']),['junior','國中語文常識總複習'],...semesterNames.slice(0,5).map((s,i)=>['sem'+i,s]),...groups.map((g,i)=>['g'+i,g]),['wrong','我的錯題'],...lessons.map(l=>['l-'+l.id,l.title])];
  if(!ranges.some(r=>r[0]===arg))arg='all';
  main.innerHTML=title('自我檢查','選範圍練習','選冊次、主題或單課。每題作答後可以看解析，答錯的題目會留在「我的複習」。')+'<div class="control"><label>範圍 <select id="range">'+ranges.map(([k,t])=>'<option value="'+esc(k)+'" '+(k===arg?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><label>題數 <select id="count"><option>5</option><option>10</option><option>20</option><option value="all">全部</option></select></label><button class="button primary" id="start">開始練習</button></div><p id="size" class="meta"></p><div id="quiz" class="article"></div>';
  const el=id=>document.getElementById(id);
- function pool(){const v=el('range').value;if(v==='wrong')return wrongItems();if(v==='all')return qBank;if(v==='junior')return qBank.filter(it=>it.l.group===groups[0]);if(v.startsWith('sem'))return qBank.filter(it=>semesters[+v.slice(3)].some(row=>row[0]===it.l.id));if(v.startsWith('g'))return qBank.filter(it=>it.l.group===groups[+v.slice(1)]);return qBank.filter(it=>it.l.id===v.slice(2))}
+ function pool(){const v=el('range').value;if(v==='wrong')return wrongItems();if(v==='all')return qBank;if(v.startsWith('exam-')){const ids=examLessonIds(examTracks[v.slice(5)]);return qBank.filter(it=>ids.has(it.l.id))}if(v==='junior')return qBank.filter(it=>it.l.group===groups[0]);if(v.startsWith('sem'))return qBank.filter(it=>semesters[+v.slice(3)].some(row=>row[0]===it.l.id));if(v.startsWith('g'))return qBank.filter(it=>it.l.group===groups[+v.slice(1)]);return qBank.filter(it=>it.l.id===v.slice(2))}
  function setup(){const n=pool().length;el('size').textContent='這個範圍有 '+n+' 題。';el('start').disabled=!n;el('quiz').innerHTML=''}
  el('range').onchange=setup;el('count').onchange=setup;setup();el('start').onclick=()=>{
   const p=mix(pool()),buckets=new Map();p.forEach(it=>{if(!buckets.has(it.l.id))buckets.set(it.l.id,[]);buckets.get(it.l.id).push(it)});
@@ -565,7 +1088,7 @@ function title(kicker,heading,desc=""){return '<p class="eyebrow">'+esc(kicker)+
 function searchbox(value=""){return '<form class="searchbox" role="search"><input name="q" aria-label="字詞、篇名或主題" placeholder="輸入字詞、篇名或主題" maxlength="100" value="'+esc(value)+'"><button class="button primary">搜尋</button></form>'}
 function sectionHead(name,url,text){return '<div class="section-head"><h2>'+esc(name)+'</h2>'+link(url,text)+'</div>'}
 function studyEntry(id,tag,caption){const l=byId.get(id);return '<a class="entry" href="'+href('lesson',id)+'"><span class="meta">'+esc(tag)+'</span><h3>'+esc(l.title)+'</h3><p>'+esc(caption)+'</p></a>'}
-function home(){return '<section class="hero"><div><p class="eyebrow">國文自學</p><h1>國文學習書房</h1><p>跟著課本讀語文常識，從一句話辨字音、從一封信看用語，再換個例子練習。</p><div class="btnrow">'+link('#book','按學期開始讀','button')+(byId.has(saved.last)?link(href('lesson',saved.last),'繼續上次閱讀','button'):'')+'</div></div><a class="plate" href="#lesson/scripts"><small>字形觀察　／　日</small>'+glyphRow()+'<span class="caption">看同一個字，如何改變形體　↗</span></a></section>'+
+function home(){return '<section class="hero"><div><p class="eyebrow">國文自學</p><h1>國文學習書房</h1><p>跟著課本讀語文常識，從一句話辨字音、從一封信看用語，再換個例子練習。</p><div class="btnrow">'+link('#book','按學期開始讀','button')+link('#exam','會考與學測範圍','button')+(byId.has(saved.last)?link(href('lesson',saved.last),'繼續上次閱讀','button'):'')+'</div></div><a class="plate" href="#lesson/scripts"><small>字形觀察　／　日</small>'+glyphRow()+'<span class="caption">看同一個字，如何改變形體　↗</span></a></section>'+
   '<section class="section">'+sectionHead('今天想查什麼？','#search','開啟查詢頁')+searchbox()+'<span class="meta">試試</span> '+['參差','辨','赤壁賦'].map(x=>link(href('search',x),x,'chip')).join('')+'</section>'+
   '<section class="section">'+sectionHead('從一個問題開始','#topics','所有主題 →')+'<div class="grid">'+studyEntry('sounds','字音字形字義','比較「參加、參差、人參」的讀音。')+studyEntry('letter','生活應用','寫給老師和同學時，稱呼與結尾有什麼差別？')+studyEntry('calendar','古典文化','從甲子往下推，看天干與地支怎麼配。')+'</div></section>'+
   '<section class="section">'+sectionHead('高中選文導讀',href('topics',groups[6]),'全部 15 篇 →')+'<div class="linklist">'+['zhu','redcliff','studio'].map(id=>lessonLine(byId.get(id))).join('')+'</div></section>'}
@@ -591,11 +1114,11 @@ function getRoute(){let raw=location.hash.slice(1)||'home';let n=raw.indexOf('/'
 let routeToken=0;
 function render(move=true){
   routeToken++;let [page,arg]=getRoute();let l=page==='lesson'?byId.get(arg):null;if(page==='lesson'&&!l)page='topics';
-  const known=['home','book','topics','search','lesson','practice','progress','sources'];if(!known.includes(page))page='home';
-  const names={home:'書房首頁',book:'按冊學習',topics:'主題目錄',search:'查字與篇目',practice:'練習',progress:'我的複習',sources:'課綱、教材與資料來源'};
-  document.title=(l?l.title:names[page])+'｜國文與英文自學書房';
-  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(page==='lesson'?'topics':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  switch(page){case 'home':main.innerHTML=home();break;case 'book':main.innerHTML=book();break;case 'topics':main.innerHTML=topics(arg);break;case 'lesson':main.innerHTML=lessonPage(l);saved.last=l.id;persist();showActivity(l.practice);startQuiz(document.getElementById('lessonQuiz'),sample(qBank.filter(it=>it.l===l),3));break;case 'practice':practicePage(arg);break;case 'search':searchPage(arg);break;case 'progress':main.innerHTML=progress();break;case 'sources':main.innerHTML=sourcesPage();break}
+  const known=['home','book','topics','search','lesson','practice','progress','sources','exam','examwork'];if(!known.includes(page))page='home';
+  const names={exam:'會考與學測',examwork:'閱讀與寫作實作',home:'書房首頁',book:'按冊學習',topics:'主題目錄',search:'查字與篇目',practice:'練習',progress:'我的複習',sources:'課綱、教材與資料來源'};
+  document.title=(l?l.title:page==='examwork'?(examTaskById.get(arg)?.title||names.examwork):page==='exam'?(Object.hasOwn(examTracks,arg)?examTracks[arg].name:names.exam):names[page])+'｜國文與英文自學書房';
+  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(page==='lesson'?'topics':page==='examwork'?'exam':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  switch(page){case 'exam':main.innerHTML=examPage(arg);break;case 'examwork':mountExamWork(arg);break;case 'home':main.innerHTML=home();break;case 'book':main.innerHTML=book();break;case 'topics':main.innerHTML=topics(arg);break;case 'lesson':main.innerHTML=lessonPage(l);saved.last=l.id;persist();showActivity(l.practice);startQuiz(document.getElementById('lessonQuiz'),sample(qBank.filter(it=>it.l===l),3));break;case 'practice':practicePage(arg);break;case 'search':searchPage(arg);break;case 'progress':main.innerHTML=progress()+examDraftLinks();break;case 'sources':main.innerHTML=sourcesPage();break}
   main.querySelectorAll('.searchbox').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.elements.q.value.trim();if(location.hash===href('search',v))render(false);else location.hash=v?href('search',v):'#search'});
   if(page==='book'){document.getElementById('edition').onchange=e=>{saved.edition=Number(e.target.value);persist();render(false)};main.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{saved.semester=Number(b.dataset.sem);persist();render(false)})}
   if(l){const b=document.getElementById('readToggle');b.onclick=()=>{if(saved.read[l.id])delete saved.read[l.id];else saved.read[l.id]=true;persist();b.textContent=saved.read[l.id]?'✓ 已讀過本課':'標記本課已讀';b.setAttribute('aria-pressed',Boolean(saved.read[l.id]))}}
